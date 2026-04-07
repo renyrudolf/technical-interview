@@ -1,0 +1,9 @@
+{
+  "name": "workflow-platform-node-red",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node-RED flows and dashboard for the workflow platform interview project",
+  "dependencies": {
+    "node-red-dashboard": "^3.6.5"
+  }
+}

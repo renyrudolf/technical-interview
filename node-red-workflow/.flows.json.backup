@@ -1,0 +1,1579 @@
+[
+    {
+        "id": "b0e88227410a4190",
+        "type": "tab",
+        "label": "Execution Machine",
+        "disabled": false,
+        "info": "Receives execution requests from backend, branches by type, pushes status callbacks, returns final structured responses."
+    },
+    {
+        "id": "02813aab82584c54",
+        "type": "tab",
+        "label": "Night Ops Dashboard",
+        "disabled": false,
+        "info": "Admin control dashboard: live metrics, manual trigger, retry/cancel, audit trail."
+    },
+    {
+        "id": "0eb7530d4c3247f9",
+        "type": "ui_tab",
+        "name": "Night Ops",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "dfd3db0e013241b6",
+        "type": "ui_group",
+        "name": "Live Metrics",
+        "tab": "0eb7530d4c3247f9",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "022b1d2fbb154ec9",
+        "type": "ui_group",
+        "name": "Control Bar",
+        "tab": "0eb7530d4c3247f9",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7d25bdb5a6434f94",
+        "type": "ui_group",
+        "name": "Execution Feed",
+        "tab": "0eb7530d4c3247f9",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "32f3b90ce1364c9a",
+        "type": "ui_group",
+        "name": "Audit Lounge",
+        "tab": "0eb7530d4c3247f9",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "70124fe122723651",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "96312351b16647e4",
+        "type": "http in",
+        "z": "b0e88227410a4190",
+        "name": "POST /process",
+        "url": "/process",
+        "method": "post",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "22bcd186a6bb44be"
+            ]
+        ]
+    },
+    {
+        "id": "22bcd186a6bb44be",
+        "type": "json",
+        "z": "b0e88227410a4190",
+        "name": "parse json",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "340b025cbfae477a"
+            ]
+        ]
+    },
+    {
+        "id": "340b025cbfae477a",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "bootstrap + auth check",
+        "func": "const body = msg.payload || {};\nconst providedKey = msg.req && msg.req.headers ? (msg.req.headers[\"x-internal-api-key\"] || msg.req.headers[\"X-Internal-Api-Key\"]) : null;\nconst internalKey = env.get(\"INTERNAL_API_KEY\") || \"change-me\";\n\nfunction audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\n\nif (!providedKey || providedKey !== internalKey) {\n  msg.statusCode = 401;\n  msg.payload = {\n    message: \"Unauthorized\",\n    error: \"Invalid internal API key\"\n  };\n  audit({ action: \"process-denied\", detail: \"Invalid internal API key\", executionId: body.executionId || \"unknown\" });\n  return [null, msg];\n}\n\nif (!body.executionId || !body.type || !body.callback || !body.callback.statusUrl) {\n  msg.statusCode = 400;\n  msg.payload = {\n    message: \"Bad Request\",\n    error: \"executionId, type and callback.statusUrl are required\"\n  };\n  audit({ action: \"process-denied\", detail: \"Malformed process request\", executionId: body.executionId || \"unknown\" });\n  return [null, msg];\n}\n\nmsg.executionId = body.executionId;\nmsg.type = body.type;\nmsg.originalPayload = body.payload || {};\nmsg.callbackUrl = body.callback.statusUrl;\nmsg.requestedBy = body.requestedBy || null;\nmsg.finalResponse = null;\n\naudit({\n  action: \"process-accepted\",\n  detail: `Accepted ${msg.type} execution`,\n  executionId: msg.executionId,\n  type: msg.type\n});\n\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 80,
+        "wires": [
+            [
+                "0aa3d7f11a6e4422"
+            ],
+            [
+                "f2f702ac275f40b1"
+            ]
+        ]
+    },
+    {
+        "id": "f2f702ac275f40b1",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "401/400 response",
+        "func": "return msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 120,
+        "wires": [
+            [
+                "788a106f80af41c1"
+            ]
+        ]
+    },
+    {
+        "id": "788a106f80af41c1",
+        "type": "http response",
+        "z": "b0e88227410a4190",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 1040,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "0aa3d7f11a6e4422",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "status: received",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\n\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\n  \"Content-Type\": \"application/json\",\n  \"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"\n};\nmsg.payload = {\n  status: \"processing\",\n  step: \"received-by-node-red\",\n  progress: 10,\n  result: null,\n  error: null\n};\n\naudit({\n  action: \"status-update\",\n  detail: \"received-by-node-red\",\n  executionId: msg.executionId,\n  type: msg.type,\n  status: \"processing\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 80,
+        "wires": [
+            [
+                "5d22c1d31c544d08"
+            ]
+        ]
+    },
+    {
+        "id": "5d22c1d31c544d08",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback -> backend",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1050,
+        "y": 80,
+        "wires": [
+            [
+                "e97ddfc0411543dc"
+            ]
+        ]
+    },
+    {
+        "id": "e97ddfc0411543dc",
+        "type": "switch",
+        "z": "b0e88227410a4190",
+        "name": "branch on type",
+        "property": "type",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "transform",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "validate",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "external-call",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 1270,
+        "y": 80,
+        "wires": [
+            [
+                "bfe48d304d0149d5"
+            ],
+            [
+                "68ba720d0bb34d37"
+            ],
+            [
+                "3e87734a3d214a5d"
+            ],
+            [
+                "46446d4531d74beb"
+            ]
+        ]
+    },
+    {
+        "id": "bfe48d304d0149d5",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "transform: preparing",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.payload = { status:\"processing\", step:\"transform-preparing\", progress:35, result:null, error:null };\naudit({ action:\"status-update\", detail:\"transform-preparing\", executionId:msg.executionId, type:msg.type, status:\"processing\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 20,
+        "wires": [
+            [
+                "1f9ab3aad7354541"
+            ]
+        ]
+    },
+    {
+        "id": "1f9ab3aad7354541",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1700,
+        "y": 20,
+        "wires": [
+            [
+                "b58c1f81ed7842c5"
+            ]
+        ]
+    },
+    {
+        "id": "b58c1f81ed7842c5",
+        "type": "delay",
+        "z": "b0e88227410a4190",
+        "name": "dramatic pause",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1890,
+        "y": 20,
+        "wires": [
+            [
+                "c8d2071ab8194f97"
+            ]
+        ]
+    },
+    {
+        "id": "c8d2071ab8194f97",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "transform: live update",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nconst text = (msg.originalPayload && msg.originalPayload.text) ? String(msg.originalPayload.text) : \"\";\nmsg.transformOutput = text.toUpperCase().split(\"\").reverse().join(\"\");\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.payload = { status:\"processing\", step:\"transforming-text\", progress:70, result:null, error:null };\naudit({ action:\"status-update\", detail:\"transforming-text\", executionId:msg.executionId, type:msg.type, status:\"processing\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2110,
+        "y": 20,
+        "wires": [
+            [
+                "c7127678e421432d"
+            ]
+        ]
+    },
+    {
+        "id": "c7127678e421432d",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2330,
+        "y": 20,
+        "wires": [
+            [
+                "a0bb17aecb47437f"
+            ]
+        ]
+    },
+    {
+        "id": "a0bb17aecb47437f",
+        "type": "delay",
+        "z": "b0e88227410a4190",
+        "name": "final glow",
+        "pauseType": "delay",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2500,
+        "y": 20,
+        "wires": [
+            [
+                "5d44c4a66c764463"
+            ]
+        ]
+    },
+    {
+        "id": "5d44c4a66c764463",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "transform: finalize",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.finalResponse = {\n  executionId: msg.executionId,\n  status: \"completed\",\n  step: \"finalized\",\n  progress: 100,\n  result: {\n    message: \"Transform flow completed successfully\",\n    output: msg.transformOutput,\n    originalLength: (msg.originalPayload && msg.originalPayload.text ? String(msg.originalPayload.text).length : 0)\n  },\n  error: null\n};\nmsg.payload = msg.finalResponse;\naudit({ action:\"execution-finalized\", detail:\"transform completed\", executionId:msg.executionId, type:msg.type, status:\"completed\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2710,
+        "y": 20,
+        "wires": [
+            [
+                "149686f73d2945ad"
+            ]
+        ]
+    },
+    {
+        "id": "149686f73d2945ad",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback final",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2920,
+        "y": 20,
+        "wires": [
+            [
+                "eb13f776edb8460b"
+            ]
+        ]
+    },
+    {
+        "id": "eb13f776edb8460b",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "return structured response",
+        "func": "msg.payload = msg.finalResponse;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3160,
+        "y": 20,
+        "wires": [
+            [
+                "d748319e920d4bba"
+            ]
+        ]
+    },
+    {
+        "id": "d748319e920d4bba",
+        "type": "http response",
+        "z": "b0e88227410a4190",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 3400,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "68ba720d0bb34d37",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "validate: inspect",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.payload = { status:\"waiting\", step:\"validating-fields\", progress:30, result:null, error:null };\naudit({ action:\"status-update\", detail:\"validating-fields\", executionId:msg.executionId, type:msg.type, status:\"waiting\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1480,
+        "y": 80,
+        "wires": [
+            [
+                "f1843ea2927f4f20"
+            ]
+        ]
+    },
+    {
+        "id": "f1843ea2927f4f20",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1700,
+        "y": 80,
+        "wires": [
+            [
+                "72a3f0f3f3f74977"
+            ]
+        ]
+    },
+    {
+        "id": "72a3f0f3f3f74977",
+        "type": "delay",
+        "z": "b0e88227410a4190",
+        "name": "validation pause",
+        "pauseType": "delay",
+        "timeout": "1200",
+        "timeoutUnits": "milliseconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1890,
+        "y": 80,
+        "wires": [
+            [
+                "30731d2a6d9947f1"
+            ]
+        ]
+    },
+    {
+        "id": "30731d2a6d9947f1",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "validate: finalize",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\n\nconst payload = msg.originalPayload || {};\nconst hasName = !!payload.name;\nconst hasEmail = !!payload.email;\nconst hasMetadata = payload.metadata && Object.keys(payload.metadata).length > 0;\n\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\n\nif (!hasName && !hasEmail && !hasMetadata) {\n  msg.finalResponse = {\n    executionId: msg.executionId,\n    status: \"failed\",\n    step: \"validation-rejected\",\n    progress: 100,\n    result: null,\n    error: \"Validation failed: payload must include at least one useful field\"\n  };\n  msg.payload = msg.finalResponse;\n  audit({ action:\"execution-finalized\", detail:\"validation failed\", executionId:msg.executionId, type:msg.type, status:\"failed\" });\n  return msg;\n}\n\nconst enriched = {\n  ...payload,\n  normalizedName: payload.name ? String(payload.name).trim().toUpperCase() : null,\n  normalizedEmail: payload.email ? String(payload.email).trim().toLowerCase() : null,\n  enrichedAt: new Date().toISOString(),\n  qualityScore: hasName && hasEmail ? 100 : 72\n};\n\nmsg.finalResponse = {\n  executionId: msg.executionId,\n  status: \"completed\",\n  step: \"finalized\",\n  progress: 100,\n  result: {\n    message: \"Validation flow completed successfully\",\n    output: enriched\n  },\n  error: null\n};\n\nmsg.payload = msg.finalResponse;\naudit({ action:\"execution-finalized\", detail:\"validation completed\", executionId:msg.executionId, type:msg.type, status:\"completed\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2110,
+        "y": 80,
+        "wires": [
+            [
+                "c323f782a9554277"
+            ]
+        ]
+    },
+    {
+        "id": "c323f782a9554277",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback final",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2330,
+        "y": 80,
+        "wires": [
+            [
+                "bd7b02099d0a40f2"
+            ]
+        ]
+    },
+    {
+        "id": "bd7b02099d0a40f2",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "return structured response",
+        "func": "msg.payload = msg.finalResponse;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2560,
+        "y": 80,
+        "wires": [
+            [
+                "9b85eeb30e82460e"
+            ]
+        ]
+    },
+    {
+        "id": "9b85eeb30e82460e",
+        "type": "http response",
+        "z": "b0e88227410a4190",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 2790,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "3e87734a3d214a5d",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "external: queue provider",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.payload = { status:\"waiting\", step:\"waiting-on-provider\", progress:25, result:null, error:null };\naudit({ action:\"status-update\", detail:\"waiting-on-provider\", executionId:msg.executionId, type:msg.type, status:\"waiting\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1500,
+        "y": 140,
+        "wires": [
+            [
+                "8c187a17bc3542c1"
+            ]
+        ]
+    },
+    {
+        "id": "8c187a17bc3542c1",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1700,
+        "y": 140,
+        "wires": [
+            [
+                "daa269430c02427e"
+            ]
+        ]
+    },
+    {
+        "id": "daa269430c02427e",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "set delay from payload",
+        "func": "const requested = msg.originalPayload && msg.originalPayload.delayMs ? Number(msg.originalPayload.delayMs) : 2000;\nmsg.delay = Number.isFinite(requested) ? requested : 2000;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1905,
+        "y": 140,
+        "wires": [
+            [
+                "552843a90e024f62"
+            ]
+        ]
+    },
+    {
+        "id": "552843a90e024f62",
+        "type": "delay",
+        "z": "b0e88227410a4190",
+        "name": "provider latency",
+        "pauseType": "delayv",
+        "timeout": "1",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2110,
+        "y": 140,
+        "wires": [
+            [
+                "61430ca555334039"
+            ]
+        ]
+    },
+    {
+        "id": "61430ca555334039",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "external: finalize",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\n\nconst payload = msg.originalPayload || {};\nconst resourceId = payload.resourceId ? String(payload.resourceId) : \"\";\nconst shouldFail = resourceId.toLowerCase().includes(\"fail\") || Math.random() < 0.25;\n\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\n\nif (shouldFail) {\n  msg.finalResponse = {\n    executionId: msg.executionId,\n    status: \"failed\",\n    step: \"provider-timeout\",\n    progress: 100,\n    result: null,\n    error: `Mock external provider failed for resource ${resourceId || \"unknown\"}`\n  };\n  msg.payload = msg.finalResponse;\n  audit({ action:\"execution-finalized\", detail:\"external-call failed\", executionId:msg.executionId, type:msg.type, status:\"failed\" });\n  return msg;\n}\n\nmsg.finalResponse = {\n  executionId: msg.executionId,\n  status: \"completed\",\n  step: \"finalized\",\n  progress: 100,\n  result: {\n    message: \"External call completed successfully\",\n    output: {\n      resourceId,\n      providerTicket: `ticket-${Date.now()}`,\n      receivedAt: new Date().toISOString()\n    }\n  },\n  error: null\n};\nmsg.payload = msg.finalResponse;\naudit({ action:\"execution-finalized\", detail:\"external-call completed\", executionId:msg.executionId, type:msg.type, status:\"completed\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2320,
+        "y": 140,
+        "wires": [
+            [
+                "db5f8888be1f487c"
+            ]
+        ]
+    },
+    {
+        "id": "db5f8888be1f487c",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback final",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 2530,
+        "y": 140,
+        "wires": [
+            [
+                "3065252c5e58473a"
+            ]
+        ]
+    },
+    {
+        "id": "3065252c5e58473a",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "return structured response",
+        "func": "msg.payload = msg.finalResponse;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2760,
+        "y": 140,
+        "wires": [
+            [
+                "3953baa1cb51477d"
+            ]
+        ]
+    },
+    {
+        "id": "3953baa1cb51477d",
+        "type": "http response",
+        "z": "b0e88227410a4190",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 2990,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "46446d4531d74beb",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "default: unsupported type",
+        "func": "function audit(entry) {\n  const existing = flow.get(\"auditLog\") || [];\n  existing.unshift({ at: new Date().toISOString(), ...entry });\n  flow.set(\"auditLog\", existing.slice(0, 120));\n}\nmsg.method = \"POST\";\nmsg.url = msg.callbackUrl;\nmsg.headers = {\"Content-Type\":\"application/json\",\"x-internal-api-key\": env.get(\"INTERNAL_API_KEY\") || \"change-me\"};\nmsg.finalResponse = {\n  executionId: msg.executionId,\n  status: \"failed\",\n  step: \"unsupported-type\",\n  progress: 100,\n  result: null,\n  error: `Unsupported execution type: ${msg.type}`\n};\nmsg.payload = msg.finalResponse;\naudit({ action:\"execution-finalized\", detail:\"unsupported type\", executionId:msg.executionId, type:msg.type, status:\"failed\" });\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 220,
+        "wires": [
+            [
+                "a6f4c16fbe5f497d"
+            ]
+        ]
+    },
+    {
+        "id": "a6f4c16fbe5f497d",
+        "type": "http request",
+        "z": "b0e88227410a4190",
+        "name": "callback final",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1710,
+        "y": 220,
+        "wires": [
+            [
+                "d1588259fa974b72"
+            ]
+        ]
+    },
+    {
+        "id": "d1588259fa974b72",
+        "type": "function",
+        "z": "b0e88227410a4190",
+        "name": "return structured response",
+        "func": "msg.payload = msg.finalResponse;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1940,
+        "y": 220,
+        "wires": [
+            [
+                "d50c631e52874e01"
+            ]
+        ]
+    },
+    {
+        "id": "d50c631e52874e01",
+        "type": "http response",
+        "z": "b0e88227410a4190",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 2170,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "805e4971565d45bf",
+        "type": "inject",
+        "z": "02813aab82584c54",
+        "name": "refresh every 5s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "139f4fa8f6184867"
+            ]
+        ]
+    },
+    {
+        "id": "139f4fa8f6184867",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "login as admin",
+        "func": "msg.method = \"POST\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + \"/auth/login\";\nmsg.headers = {\"Content-Type\":\"application/json\"};\nmsg.payload = {\n  username: env.get(\"ADMIN_USERNAME\") || \"admin\",\n  password: env.get(\"ADMIN_PASSWORD\") || \"admin123\"\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 80,
+        "wires": [
+            [
+                "3137384e57154cbd"
+            ]
+        ]
+    },
+    {
+        "id": "3137384e57154cbd",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "POST /auth/login",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 600,
+        "y": 80,
+        "wires": [
+            [
+                "cabeed2d94e841fc"
+            ]
+        ]
+    },
+    {
+        "id": "cabeed2d94e841fc",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "build GET /executions",
+        "func": "const token = msg.payload && msg.payload.data ? msg.payload.data.token : null;\nif (!token) {\n  msg.payload = \"Dashboard auth failed\";\n  return [null, msg, null, null];\n}\nflow.set(\"dashboardAdminToken\", token);\nmsg.method = \"GET\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + \"/executions\";\nmsg.headers = { Authorization: `Bearer ${token}` };\nmsg.payload = null;\nreturn [msg, null, null, null];",
+        "outputs": 4,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 80,
+        "wires": [
+            [
+                "99559adbabed4a09"
+            ],
+            [
+                "5989f78624a542a3"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "99559adbabed4a09",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "GET /executions",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1070,
+        "y": 80,
+        "wires": [
+            [
+                "e566ae7cd47846ca"
+            ]
+        ]
+    },
+    {
+        "id": "e566ae7cd47846ca",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "metrics + feed + options + audit",
+        "func": "const executions = Array.isArray(msg.payload && msg.payload.data) ? msg.payload.data : [];\nflow.set(\"dashboardExecutions\", executions);\n\nconst counts = executions.reduce((acc, item) => {\n  acc.total += 1;\n  acc[item.status] = (acc[item.status] || 0) + 1;\n  return acc;\n}, { total: 0, pending: 0, processing: 0, waiting: 0, completed: 0, failed: 0, cancelled: 0 });\n\nconst sorted = executions.slice().sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));\nconst options = sorted.slice(0, 30).map((item) => ({\n  label: `${item.type} • ${item.status} • ${String(item.id).slice(0, 8)}`,\n  value: item.id\n}));\n\nconst selectedExecutionId = flow.get(\"selectedExecutionId\") || (options[0] ? options[0].value : \"\");\nconst selectedOptionStillExists = options.some((item) => item.value === selectedExecutionId);\nconst nextSelected = selectedOptionStillExists ? selectedExecutionId : (options[0] ? options[0].value : \"\");\nflow.set(\"selectedExecutionId\", nextSelected);\n\nconst metricsHtml = `\n<div style=\"display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;font-family:Inter,Arial,sans-serif;\">\n  ${[\n    [\"Total\", counts.total, \"#8ef7ff\"],\n    [\"Pending\", counts.pending, \"#ffe082\"],\n    [\"Processing\", counts.processing, \"#8ea8ff\"],\n    [\"Waiting\", counts.waiting, \"#9d8cff\"],\n    [\"Completed\", counts.completed, \"#7dff92\"],\n    [\"Failed\", counts.failed, \"#ff8db6\"],\n    [\"Cancelled\", counts.cancelled, \"#f6b26b\"],\n    [\"Live poll\", \"5s\", \"#ffffff\"]\n  ].map(([label, value, color]) => `\n    <div style=\"border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:14px;background:rgba(19,14,47,0.58);box-shadow:0 0 24px rgba(116,67,255,0.18);\">\n      <div style=\"font-size:12px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.66);margin-bottom:6px;\">${label}</div>\n      <div style=\"font-size:28px;font-weight:700;color:${color};\">${value}</div>\n    </div>`).join(\"\")}\n</div>`;\n\nconst feedHtml = sorted.slice(0, 10).map((item) => `\n  <div style=\"margin-bottom:10px;padding:12px 14px;border-radius:16px;background:rgba(15,10,41,0.6);border:1px solid rgba(255,255,255,0.12);font-family:Inter,Arial,sans-serif;\">\n    <div style=\"display:flex;justify-content:space-between;gap:12px;align-items:center;\">\n      <div style=\"font-weight:700;color:white;\">${item.type}</div>\n      <div style=\"font-size:12px;color:#9cecff;\">${String(item.id).slice(0, 8)}</div>\n    </div>\n    <div style=\"margin-top:6px;color:#d6d3ff;\">${item.status} • ${item.step} • ${item.progress}%</div>\n    <div style=\"margin-top:6px;font-size:12px;color:rgba(255,255,255,0.64);\">user: ${item.username} • updated: ${item.updatedAt || item.createdAt || \"\"}</div>\n    ${item.error ? `<div style=\"margin-top:8px;color:#ff9cc3;font-size:12px;\">${item.error}</div>` : \"\"}\n  </div>\n`).join(\"\") || `<div style=\"padding:14px;border-radius:16px;background:rgba(15,10,41,0.55);color:#d6d3ff;\">No executions yet.</div>`;\n\nconst audit = flow.get(\"auditLog\") || [];\nconst auditHtml = audit.slice(0, 20).map((entry) => `\n  <div style=\"margin-bottom:8px;padding:10px 12px;border-radius:14px;background:rgba(15,10,41,0.52);border:1px solid rgba(255,255,255,0.1);font-family:Inter,Arial,sans-serif;\">\n    <div style=\"display:flex;justify-content:space-between;gap:8px;\">\n      <strong style=\"color:#fff;\">${entry.action || \"event\"}</strong>\n      <span style=\"font-size:11px;color:#9cecff;\">${entry.at || \"\"}</span>\n    </div>\n    <div style=\"margin-top:4px;color:#d6d3ff;font-size:12px;\">${entry.detail || \"\"}</div>\n    <div style=\"margin-top:4px;font-size:11px;color:rgba(255,255,255,0.58);\">execution: ${entry.executionId || \"n/a\"} ${entry.type ? `• type: ${entry.type}` : \"\"} ${entry.status ? `• status: ${entry.status}` : \"\"}</div>\n  </div>\n`).join(\"\") || `<div style=\"padding:14px;border-radius:16px;background:rgba(15,10,41,0.55);color:#d6d3ff;\">Audit log will appear here after the first event.</div>`;\n\nreturn [\n  { payload: metricsHtml },\n  { payload: feedHtml },\n  { options, payload: nextSelected },\n  { payload: auditHtml }\n];",
+        "outputs": 4,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 80,
+        "wires": [
+            [
+                "da66499b0d7f4918"
+            ],
+            [
+                "e9118b2378ff4809"
+            ],
+            [
+                "b5e39c0315864f1e"
+            ],
+            [
+                "fc2a7e48c7e34175"
+            ]
+        ]
+    },
+    {
+        "id": "da66499b0d7f4918",
+        "type": "ui_template",
+        "z": "02813aab82584c54",
+        "group": "dfd3db0e013241b6",
+        "name": "metrics cards",
+        "order": 1,
+        "width": 12,
+        "height": 4,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1640,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e9118b2378ff4809",
+        "type": "ui_template",
+        "z": "02813aab82584c54",
+        "group": "7d25bdb5a6434f94",
+        "name": "execution feed",
+        "order": 1,
+        "width": 12,
+        "height": 8,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1640,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fc2a7e48c7e34175",
+        "type": "ui_template",
+        "z": "02813aab82584c54",
+        "group": "32f3b90ce1364c9a",
+        "name": "audit stream",
+        "order": 1,
+        "width": 12,
+        "height": 8,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": false,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1630,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b5e39c0315864f1e",
+        "type": "ui_dropdown",
+        "z": "02813aab82584c54",
+        "name": "select execution",
+        "label": "Selected execution",
+        "tooltip": "",
+        "place": "choose execution",
+        "group": "022b1d2fbb154ec9",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [],
+        "payload": "",
+        "topic": "selectedExecution",
+        "topicType": "str",
+        "className": "",
+        "x": 1640,
+        "y": 200,
+        "wires": [
+            [
+                "45713944b92c47c6"
+            ]
+        ]
+    },
+    {
+        "id": "45713944b92c47c6",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "store selected execution",
+        "func": "flow.set('selectedExecutionId', msg.payload);\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "2c45761f77204b43",
+        "type": "ui_dropdown",
+        "z": "02813aab82584c54",
+        "name": "manual type",
+        "label": "Manual trigger type",
+        "tooltip": "",
+        "place": "select type",
+        "group": "022b1d2fbb154ec9",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "transform",
+                "value": "transform",
+                "type": "str"
+            },
+            {
+                "label": "validate",
+                "value": "validate",
+                "type": "str"
+            },
+            {
+                "label": "external-call",
+                "value": "external-call",
+                "type": "str"
+            }
+        ],
+        "payload": "transform",
+        "topic": "manualType",
+        "topicType": "str",
+        "className": "",
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "681d910d252f461c"
+            ]
+        ]
+    },
+    {
+        "id": "681d910d252f461c",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "store manual type",
+        "func": "flow.set('manualType', msg.payload || 'transform');\nreturn null;",
+        "outputs": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "5989f78624a542a3",
+        "type": "ui_text",
+        "z": "02813aab82584c54",
+        "group": "022b1d2fbb154ec9",
+        "order": 6,
+        "width": 12,
+        "height": 1,
+        "name": "action feedback",
+        "label": "Control feedback",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "x": 1660,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "f49a378784624216",
+        "type": "ui_button",
+        "z": "02813aab82584c54",
+        "name": "",
+        "group": "022b1d2fbb154ec9",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "passthru": false,
+        "label": "Manual trigger",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "play_arrow",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "55299b76dfa849fa"
+            ]
+        ]
+    },
+    {
+        "id": "55299b76dfa849fa",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "login for manual trigger",
+        "func": "msg.method = \"POST\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + \"/auth/login\";\nmsg.headers = {\"Content-Type\":\"application/json\"};\nmsg.payload = {\n  username: env.get(\"ADMIN_USERNAME\") || \"admin\",\n  password: env.get(\"ADMIN_PASSWORD\") || \"admin123\"\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 280,
+        "wires": [
+            [
+                "4e2afd2b713f4752"
+            ]
+        ]
+    },
+    {
+        "id": "4e2afd2b713f4752",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "POST /auth/login",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 620,
+        "y": 280,
+        "wires": [
+            [
+                "bf90d0b524c8418d"
+            ]
+        ]
+    },
+    {
+        "id": "bf90d0b524c8418d",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "build POST /executions",
+        "func": "const token = msg.payload && msg.payload.data ? msg.payload.data.token : null;\nif (!token) {\n  msg.payload = \"Manual trigger failed: dashboard could not authenticate as admin\";\n  return [null, msg];\n}\nconst type = flow.get(\"manualType\") || \"transform\";\nconst executionPayloads = {\n  \"transform\": { type: \"transform\", payload: { text: \"liquid neon after dark\" } },\n  \"validate\": { type: \"validate\", payload: { name: \"Night Lounge\", email: \"ops@club.local\", metadata: { scene: \"liquid-neon\", source: \"node-red-dashboard\" } } },\n  \"external-call\": { type: \"external-call\", payload: { resourceId: `venue-${Date.now()}`, delayMs: 2200 } }\n};\n\nmsg.method = \"POST\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + \"/executions\";\nmsg.headers = {\n  \"Content-Type\": \"application/json\",\n  Authorization: `Bearer ${token}`\n};\nmsg.payload = executionPayloads[type] || executionPayloads[\"transform\"];\n\nconst audit = flow.get(\"auditLog\") || [];\naudit.unshift({\n  at: new Date().toISOString(),\n  action: \"dashboard-trigger\",\n  detail: `Manual ${type} execution requested`,\n  executionId: \"pending-from-dashboard\",\n  type\n});\nflow.set(\"auditLog\", audit.slice(0, 120));\n\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 280,
+        "wires": [
+            [
+                "cb091d289a9c420c"
+            ],
+            [
+                "5989f78624a542a3"
+            ]
+        ]
+    },
+    {
+        "id": "cb091d289a9c420c",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "POST /executions",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1080,
+        "y": 280,
+        "wires": [
+            [
+                "b81ac75f1aae482a"
+            ]
+        ]
+    },
+    {
+        "id": "117a868040064d9f",
+        "type": "ui_button",
+        "z": "02813aab82584c54",
+        "name": "",
+        "group": "022b1d2fbb154ec9",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Retry selected",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh",
+        "payload": "retry",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 170,
+        "y": 340,
+        "wires": [
+            [
+                "66918ae853f046ba"
+            ]
+        ]
+    },
+    {
+        "id": "fc843de505974fb8",
+        "type": "ui_button",
+        "z": "02813aab82584c54",
+        "name": "",
+        "group": "022b1d2fbb154ec9",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Cancel selected",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "cancel",
+        "payload": "cancel",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "66918ae853f046ba"
+            ]
+        ]
+    },
+    {
+        "id": "66918ae853f046ba",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "ensure execution selected",
+        "func": "const selectedExecutionId = flow.get(\"selectedExecutionId\");\nconst dashboardAction = msg.payload;\nflow.set(\"pendingDashboardAction\", dashboardAction);\nif (!selectedExecutionId) {\n  msg.payload = \"Pick an execution first\";\n  return [null, msg];\n}\nmsg.selectedExecutionId = selectedExecutionId;\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 370,
+        "wires": [
+            [
+                "f33f7e83c46e4bf6"
+            ],
+            [
+                "5989f78624a542a3"
+            ]
+        ]
+    },
+    {
+        "id": "f33f7e83c46e4bf6",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "login for control action",
+        "func": "msg.method = \"POST\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + \"/auth/login\";\nmsg.headers = {\"Content-Type\":\"application/json\"};\nmsg.payload = {\n  username: env.get(\"ADMIN_USERNAME\") || \"admin\",\n  password: env.get(\"ADMIN_PASSWORD\") || \"admin123\"\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 370,
+        "wires": [
+            [
+                "dd6a979fdcb845d5"
+            ]
+        ]
+    },
+    {
+        "id": "dd6a979fdcb845d5",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "POST /auth/login",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 860,
+        "y": 370,
+        "wires": [
+            [
+                "a7563ca694224de2"
+            ]
+        ]
+    },
+    {
+        "id": "a7563ca694224de2",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "build retry/cancel request",
+        "func": "const token = msg.payload && msg.payload.data ? msg.payload.data.token : null;\nif (!token) {\n  msg.payload = \"Control action failed: dashboard could not authenticate as admin\";\n  return [null, msg];\n}\nconst selectedExecutionId = msg.selectedExecutionId;\nconst actionToRun = flow.get(\"pendingDashboardAction\") || \"retry\";\n\nmsg.method = \"POST\";\nmsg.url = (env.get(\"BACKEND_BASE_URL\") || \"http://localhost:4000\") + `/executions/${selectedExecutionId}/${actionToRun}`;\nmsg.headers = { Authorization: `Bearer ${token}` };\nmsg.payload = null;\n\nconst audit = flow.get(\"auditLog\") || [];\naudit.unshift({\n  at: new Date().toISOString(),\n  action: \"dashboard-control\",\n  detail: `${actionToRun} requested from dashboard`,\n  executionId: selectedExecutionId\n});\nflow.set(\"auditLog\", audit.slice(0, 120));\n\nreturn [msg, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 370,
+        "wires": [
+            [
+                "88fdc124b4264fe0"
+            ],
+            [
+                "5989f78624a542a3"
+            ]
+        ]
+    },
+    {
+        "id": "88fdc124b4264fe0",
+        "type": "http request",
+        "z": "02813aab82584c54",
+        "name": "POST action",
+        "method": "use",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1330,
+        "y": 370,
+        "wires": [
+            [
+                "b81ac75f1aae482a"
+            ]
+        ]
+    },
+    {
+        "id": "b81ac75f1aae482a",
+        "type": "function",
+        "z": "02813aab82584c54",
+        "name": "format control feedback",
+        "func": "const payload = msg.payload || {};\nif (payload.data && payload.data.id) {\n  flow.set(\"selectedExecutionId\", payload.data.id);\n}\nconst message = payload.message || \"Action completed\";\nlet suffix = \"\";\nif (payload.data && payload.data.executionId) {\n  suffix = ` • execution ${payload.data.executionId}`;\n} else if (payload.data && payload.data.id) {\n  suffix = ` • execution ${String(payload.data.id).slice(0, 8)}`;\n}\nmsg.payload = message + suffix;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1320,
+        "y": 300,
+        "wires": [
+            [
+                "5989f78624a542a3"
+            ]
+        ]
+    },
+    {
+        "id": "7d047f3170da48da",
+        "type": "inject",
+        "z": "02813aab82584c54",
+        "name": "default manual type",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "transform",
+        "payloadType": "str",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "2c45761f77204b43",
+                "681d910d252f461c"
+            ]
+        ]
+    }
+]

@@ -1,0 +1,10 @@
+process.env.NODE_ENV = "test";
+process.env.PORT = "4100";
+process.env.JWT_SECRET = "test-secret";
+process.env.JWT_EXPIRES_IN = "1h";
+process.env.SESSION_TTL_HOURS = "1";
+process.env.INTERNAL_API_KEY = "change-me";
+process.env.NODERED_BASE_URL = "http://localhost:1880";
+process.env.NODERED_PROCESS_PATH = "/process";
+process.env.BACKEND_PUBLIC_URL = "http://localhost:4100";
+process.env.DATABASE_PATH = "./data/test-workflow-platform.db";
